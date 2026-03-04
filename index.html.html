@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Mutembei | Financial Analyst</title>
+<style>
+body { margin:0; font-family: Arial, sans-serif; background: #f5f5f5; color:#333; }
+header { text-align:center; padding:20px; background:#2c5364; color:white; font-size:1.5em; font-weight:bold; }
+h2 { text-align:center; color:#2c5364; }
+.container {
+    max-width:400px;
+    margin:30px auto;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+}
+input { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+button { width:100%; padding:10px; margin:10px 0; border:none; border-radius:5px; cursor:pointer; font-weight:bold; }
+.btn-primary { background:#2c5364; color:white; }
+button.social { width:100%; padding:10px; margin:5px 0; border:none; border-radius:5px; color:white; font-weight:bold; cursor:pointer; }
+.google{ background:#db4437; }
+.facebook{ background:#3b5998; }
+.instagram{ background:#C13584; }
+.switch{ text-align:center; cursor:pointer; color:#2c5364; margin-top:10px; font-weight:bold; }
+.dashboard {
+    display:none;
+    max-width:900px;
+    margin:30px auto;
+    padding:30px;
+    background:#f0f8ff;
+    border-radius:15px;
+    text-align:center;
+}
+.services { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px; }
+.service { background:#11998e; color:white; padding:20px; border-radius:10px; flex:1 1 200px; cursor:pointer; transition:0.3s; }
+.service:hover { background:#0f7f5e; }
+button.logout { margin-top:30px; padding:10px 20px; background:#2c5364; color:white; border:none; border-radius:5px; cursor:pointer; }
+
+/* Modal Styles */
+.modal {
+    display:none;
+    position:fixed;
+    z-index:1000;
+    left:0; top:0;
+    width:100%; height:100%;
+    overflow:auto;
+    background:rgba(0,0,0,0.6);
+}
+.modal-content {
+    background:white;
+    margin:10% auto;
+    padding:20px;
+    border-radius:10px;
+    max-width:600px;
+    position:relative;
+}
+.close { position:absolute; top:10px; right:15px; font-size:20px; font-weight:bold; cursor:pointer; color:#333; }
+
+/* Book a Session Section */
+#bookSession { margin-top:40px; }
+#bookSession button { background:#11998e; color:white; }
+#mpesaForm { display:none; margin-top:20px; background:#e0f7fa; padding:20px; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<header>David Mutembei | Financial Analyst</header>
+
+<!-- LOGIN FORM -->
+<div class="container" id="loginForm">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button class="btn-primary" onclick="login()">Login</button>
+
+    <button class="social google">Login with Google</button>
+    <button class="social facebook">Login with Facebook</button>
+    <button class="social instagram">Login with Instagram</button>
+
+    <div class="switch" onclick="showSignup()">Don't have an account? Sign Up</div>
+</div>
+
+<!-- SIGNUP FORM -->
+<div class="container" id="signupForm" style="display:none;">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPassword" placeholder="Password">
+    <button class="btn-primary" onclick="signup()">Sign Up</button>
+
+    <button class="social google">Sign Up with Google</button>
+    <button class="social facebook">Sign Up with Facebook</button>
+    <button class="social instagram">Sign Up with Instagram</button>
+
+    <div class="switch" onclick="showLogin()">Already have an account? Login</div>
+</div>
+
+<!-- DASHBOARD / MONEY PAGE -->
+<div class="dashboard" id="dashboard">
+    <h2 id="dashboardTitle">💰 Welcome to Your Finance Dashboard</h2>
+    <div class="services">
+        <div class="service" onclick="openModal('financialPlanning')">Financial Planning</div>
+        <div class="service" onclick="openModal('investmentAdvisory')">Investment Advisory</div>
+        <div class="service" onclick="openModal('riskAnalysis')">Risk Analysis</div>
+        <div class="service" onclick="openModal('businessForecast')">Business Forecasting</div>
+        <div class="service" onclick="openModal('wealthManagement')">Wealth Management</div>
+    </div>
+
+    <!-- Book a Session Section -->
+    <div id="bookSession">
+        <h3>📅 Book a Session with Us</h3>
+        <button onclick="showPricing()">View Pricing</button>
+        <div id="pricing" style="display:none; margin-top:15px;">
+            <p>Price: <strong>5000 KES per session</strong></p>
+            <button onclick="showMpesaForm()">Pay with M-Pesa</button>
+        </div>
+        <div id="mpesaForm">
+            <p>Enter your mobile number to pay (start with +254)</p>
+            <input type="text" id="mobileNumber" placeholder="+254712345678">
+            <button onclick="processPayment()">Pay</button>
+        </div>
+    </div>
+
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- Modals for Services (same as before) -->
+<div class="modal" id="financialPlanning"><div class="modal-content"><span class="close" onclick="closeModal('financialPlanning')">&times;</span><h3>Financial Planning</h3><p><strong>How it works:</strong> Analyze income, expenses, and goals to create a personalized plan.</p><p><strong>Advantages:</strong> Budgeting, goal achievement, long-term stability.</p></div></div>
+<div class="modal" id="investmentAdvisory"><div class="modal-content"><span class="close" onclick="closeModal('investmentAdvisory')">&times;</span><h3>Investment Advisory</h3><p><strong>How it works:</strong> Evaluate opportunities and advise on your portfolio.</p><p><strong>Advantages:</strong> Higher returns, risk diversification, informed decisions.</p></div></div>
+<div class="modal" id="riskAnalysis"><div class="modal-content"><span class="close" onclick="closeModal('riskAnalysis')">&times;</span><h3>Risk Analysis</h3><p><strong>How it works:</strong> Identify financial risks and strategies to mitigate them.</p><p><strong>Advantages:</strong> Reduced losses, secure investments, confidence in decisions.</p></div></div>
+<div class="modal" id="businessForecast"><div class="modal-content"><span class="close" onclick="closeModal('businessForecast')">&times;</span><h3>Business Forecasting</h3><p><strong>How it works:</strong> Predict business performance using data and trends.</p><p><strong>Advantages:</strong> Better planning, improved strategy, profitability.</p></div></div>
+<div class="modal" id="wealthManagement"><div class="modal-content"><span class="close" onclick="closeModal('wealthManagement')">&times;</span><h3>Wealth Management</h3><p><strong>How it works:</strong> Manage assets, taxes, and investments comprehensively.</p><p><strong>Advantages:</strong> Growth, retirement planning, asset protection.</p></div></div>
+
+<script>
+function showSignup(){ document.getElementById("loginForm").style.display="none"; document.getElementById("signupForm").style.display="block"; }
+function showLogin(){ document.getElementById("signupForm").style.display="none"; document.getElementById("loginForm").style.display="block"; }
+
+function signup(){
+    let name=document.getElementById("signupName").value;
+    let email=document.getElementById("signupEmail").value;
+    let password=document.getElementById("signupPassword").value;
+    if(!name||!email||!password){ alert("Fill all fields"); return; }
+    localStorage.setItem("userName", name);
+    localStorage.setItem("userEmail", email);
+    localStorage.setItem("userPassword", password);
+    alert("Signup successful! You can now login.");
+    showLogin();
+}
+
+function login(){
+    let email=document.getElementById("loginEmail").value;
+    let password=document.getElementById("loginPassword").value;
+    let storedEmail=localStorage.getItem("userEmail");
+    let storedPassword=localStorage.getItem("userPassword");
+    let storedName=localStorage.getItem("userName");
+    if(!email||!password){ alert("Enter email and password"); return; }
+    if(email===storedEmail && password===storedPassword){
+        document.getElementById("loginForm").style.display="none";
+        document.getElementById("signupForm").style.display="none";
+        document.getElementById("dashboard").style.display="block";
+        document.getElementById("dashboardTitle").innerText=`💰 Welcome, ${storedName}, to Your Finance Dashboard`;
+    } else { alert("Incorrect email or password"); }
+}
+
+function logout(){
+    document.getElementById("dashboard").style.display="none";
+    document.getElementById("loginForm").style.display="block";
+}
+
+function openModal(id){ document.getElementById(id).style.display="block"; }
+function closeModal(id){ document.getElementById(id).style.display="none"; }
+
+// Book a Session
+function showPricing(){ document.getElementById("pricing").style.display="block"; }
+function showMpesaForm(){ document.getElementById("mpesaForm").style.display="block"; }
+function processPayment(){
+    let mobile = document.getElementById("mobileNumber").value;
+    if(!mobile.startsWith("+254") || mobile.length<12){ alert("Enter a valid mobile number starting with +254"); return; }
+    alert(`Payment of 5000 KES simulated for ${mobile}. Thank you!`);
+}
+</script>
+
+</body>
+</html>
